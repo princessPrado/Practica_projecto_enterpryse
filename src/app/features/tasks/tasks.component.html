@@ -1,0 +1,46 @@
+<section class="tareas">
+  <h1>Gestión de Tareas</h1>
+
+  <form [formGroup]="form" (ngSubmit)="guardar()" class="form">
+    <div class="field">
+      <label for="titulo">Título</label>
+      <input id="titulo" type="text" formControlName="titulo" placeholder="Ej. Implementar servicio" />
+      <small *ngIf="form.controls.titulo.invalid && form.controls.titulo.touched">Mínimo 3 caracteres</small>
+    </div>
+
+    <div class="field">
+      <label for="descripcion">Descripción</label>
+      <textarea id="descripcion" rows="3" formControlName="descripcion" placeholder="Detalles de la tarea"></textarea>
+      <small *ngIf="form.controls.descripcion.invalid && form.controls.descripcion.touched">Mínimo 5 caracteres</small>
+    </div>
+
+    <div class="field">
+      <label for="estado">Estado</label>
+      <select id="estado" formControlName="estado">
+        <option value="pendiente">Pendiente</option>
+        <option value="en_progreso">En progreso</option>
+        <option value="completada">Completada</option>
+      </select>
+    </div>
+
+    <div class="actions">
+      <button type="submit" [disabled]="form.invalid">{{ editando() ? 'Actualizar' : 'Agregar' }}</button>
+      <button type="button" (click)="cancelarEdicion()" *ngIf="editando()">Cancelar</button>
+    </div>
+  </form>
+
+  <hr />
+
+  <ul class="lista">
+    <li *ngFor="let t of tareas()" [class.editing]="editando()?.id === t.id">
+      <div class="info">
+        <h3>{{ t.titulo }} <span class="estado">({{ t.estado }})</span></h3>
+        <p>{{ t.descripcion }}</p>
+      </div>
+      <div class="row-actions">
+        <button (click)="seleccionarParaEditar(t)">Editar</button>
+        <button (click)="eliminar(t.id)" class="danger">Eliminar</button>
+      </div>
+    </li>
+  </ul>
+</section>

@@ -1,0 +1,22 @@
+{
+  "tareas": [
+    {
+      "id": 1,
+      "titulo": "Configurar proyecto",
+      "descripcion": "Crear estructura base de Angular",
+      "estado": "pendiente"
+    },
+    {
+      "id": 2,
+      "titulo": "Diseñar componentes",
+      "descripcion": "Definir componentes para CRUD de tareas",
+      "estado": "en_progreso"
+    },
+    {
+      "id": 3,
+      "titulo": "Implementar servicio",
+      "descripcion": "Servicio para manejar datos y persistencia",
+      "estado": "pendiente"
+    }
+  ]
+}
